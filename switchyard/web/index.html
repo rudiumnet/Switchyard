@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Switchyard</title>
+<style>
+:root{
+  --bg:#e8ecef; --panel:#fbfcfd; --panel-2:#f1f4f6; --ink:#101820; --ink-2:#4b5a66; --line:#c9d2d9; --line-2:#dde3e8;
+  --accent:#1740c9; --accent-ink:#ffffff; --accent-soft:#e3e9fb;
+  --ok:#17803d; --ok-soft:#e1f3e7; --warn:#9a5b00; --warn-soft:#fbefd8; --bad:#b42318; --bad-soft:#fbe4e1;
+  --radius:10px; color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f151a; --panel:#161e25; --panel-2:#1c2630; --ink:#e6ecf0; --ink-2:#97a6b2; --line:#2c3944; --line-2:#222d37;
+    --accent:#7d98ff; --accent-ink:#0b1020; --accent-soft:#1e2a52;
+    --ok:#5ccf86; --ok-soft:#14301f; --warn:#f0b24e; --warn-soft:#352610; --bad:#ff8a7d; --bad-soft:#3a1a16; color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:"Bahnschrift","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;font-weight:600;letter-spacing:.01em;margin:0}
+button,select,input{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:212px 1fr;min-height:100%}
+nav{background:var(--panel);border-right:1px solid var(--line);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{padding:4px 10px 18px}
+.brand b{font-family:"Bahnschrift","Segoe UI",system-ui,sans-serif;font-size:19px;letter-spacing:.02em;display:block;line-height:1.1}
+.brand small{color:var(--ink-2);font-size:12px}
+nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;color:var(--ink-2);display:flex;align-items:center;gap:10px}
+nav button:hover{background:var(--panel-2);color:var(--ink)}
+nav button[aria-current="page"]{background:var(--accent-soft);color:var(--accent);font-weight:600}
+nav button:focus-visible,.btn:focus-visible,select:focus-visible,input:focus-visible,.chip:focus-visible,.drop:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.nav-foot{margin-top:auto;padding:10px;font-size:12px;color:var(--ink-2)}
+main{padding:26px 32px 60px;max-width:1180px;width:100%}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.topline h2{font-size:24px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--ink-2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ink-2)}
+.dot.ok{background:var(--ok)} .dot.warn{background:var(--warn)} .dot.bad{background:var(--bad)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.panel + .panel{margin-top:16px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:34px 20px;text-align:center;background:var(--panel);cursor:pointer;transition:border-color .12s,background .12s}
+.drop.over{border-color:var(--accent);background:var(--accent-soft)}
+.drop h3{font-size:19px;margin-bottom:4px}
+.drop p{margin:2px 0;color:var(--ink-2)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:8px 14px;cursor:pointer}
+.btn:hover{background:var(--panel-2)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.small{padding:4px 10px;font-size:13px}
+input[type=text],input[type=number],select{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:7px 10px;min-width:0}
+input[type=text]{flex:1;min-width:220px}
+.muted{color:var(--ink-2)} .small{font-size:13px}
+.group{margin-top:16px}
+.group-head{display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.fmt{display:inline-block;padding:2px 10px;border-radius:6px;background:var(--ink);color:var(--bg);font-weight:600;font-size:13px;letter-spacing:.03em}
+.files{border:1px solid var(--line-2);border-radius:8px;overflow:hidden;margin-bottom:12px}
+.file{display:grid;grid-template-columns:1fr auto auto;gap:10px;padding:8px 12px;align-items:center;border-top:1px solid var(--line-2)}
+.file:first-child{border-top:0}
+.file .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.note{font-size:13px;color:var(--ink-2);margin-top:2px}
+.targets{display:flex;flex-wrap:wrap;gap:8px}
+.cat-label{width:100%;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-2);margin-top:8px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--ink-2)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.sw{width:9px;height:9px;border-radius:2px}
+.sw.lossless{background:var(--ok)} .sw.structural{background:var(--warn)} .sw.lossy{background:var(--bad)}
+.tag{font-size:11px;border-radius:5px;padding:1px 6px;border:1px solid var(--line);color:var(--ink-2)}
+.badge{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:2px 9px;font-size:13px;font-weight:600}
+.badge.lossless{background:var(--ok-soft);color:var(--ok)} .badge.structural{background:var(--warn-soft);color:var(--warn)} .badge.lossy{background:var(--bad-soft);color:var(--bad)}
+.route{display:flex;align-items:center;gap:0;margin:14px 0;flex-wrap:wrap}
+.node{border:1.5px solid var(--ink);border-radius:8px;padding:6px 12px;font-weight:600;background:var(--panel);white-space:nowrap}
+.node.end{background:var(--ink);color:var(--bg)}
+.wire{flex:1;min-width:70px;max-width:180px;height:2px;background:var(--ink);position:relative;margin:0 2px}
+.wire::after{content:"";position:absolute;right:-1px;top:-4px;border-left:8px solid var(--ink);border-top:5px solid transparent;border-bottom:5px solid transparent}
+.wire span{position:absolute;left:50%;top:-22px;transform:translateX(-50%);font-size:12px;color:var(--ink-2);background:transparent;white-space:nowrap}
+.alert{border-radius:8px;padding:9px 12px;margin:6px 0;font-size:14px;display:flex;gap:9px}
+.alert.warn{background:var(--warn-soft);color:var(--warn)} .alert.bad{background:var(--bad-soft);color:var(--bad)} .alert.ok{background:var(--ok-soft);color:var(--ok)} .alert.info{background:var(--panel-2);color:var(--ink-2)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin:12px 0}
+.opts label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--ink-2)}
+.opts label.check{flex-direction:row;align-items:center;gap:8px;color:var(--ink)}
+.opts input[type=range]{width:100%}
+.bar{height:6px;border-radius:3px;background:var(--line-2);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .2s}
+.result{border:1px solid var(--line-2);border-radius:8px;padding:12px;margin-top:10px}
+.result.fail{border-color:var(--bad)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;font-size:14px;margin:6px 0}
+.kv dt{color:var(--ink-2)} .kv dd{margin:0;word-break:break-all}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px;border-top:1px solid var(--line-2);font-size:14px;vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);border-top:0}
+tr.clickable{cursor:pointer} tr.clickable:hover td{background:var(--panel-2)}
+.flags{display:flex;gap:4px;flex-wrap:wrap}
+.flag{font-size:11px;padding:1px 6px;border-radius:5px;border:1px solid var(--line);color:var(--ink-2)}
+.flag.on{background:var(--ok-soft);border-color:transparent;color:var(--ok);font-weight:600}
+details summary{cursor:pointer;color:var(--ink-2);font-size:14px;margin:8px 0}
+.hidden{display:none!important}
+.spin{display:inline-block;width:12px;height:12px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
+@media (max-width:820px){.app{grid-template-columns:1fr}nav{position:static;height:auto;flex-direction:row;flex-wrap:wrap}.nav-foot,.brand small{display:none}main{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <nav aria-label="Main">
+    <div class="brand"><b>Switchyard</b><small>v__SY_VERSION__</small></div>
+    <button data-view="convert" aria-current="page">Convert</button>
+    <button data-view="formats">Format Explorer</button>
+    <button data-view="history">History</button>
+    <button data-view="system">System &amp; Settings</button>
+    <div class="nav-foot">Runs only on this computer. Files are never overwritten.</div>
+  </nav>
+  <main>
+    <div class="topline"><h2 id="title">Convert</h2><span class="pill" id="statuspill" role="status" aria-live="polite"><i class="dot"></i><span>Starting…</span></span></div>
+
+    <section id="v-convert">
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose files to convert">
+        <h3>Drop files here</h3>
+        <p>or click to choose. The real format is detected from the contents, not the extension.</p>
+        <input type="file" id="picker" multiple class="hidden">
+      </div>
+      <div class="row" style="margin-top:10px">
+        <input type="text" id="pathin" placeholder="…or type the full path of a file on this computer" aria-label="File path">
+        <button class="btn" id="pathadd">Add file</button>
+      </div>
+      <div id="groups"></div>
+      <div id="results"></div>
+    </section>
+
+    <section id="v-formats" class="hidden">
+      <div class="panel">
+        <div class="row"><input type="text" id="fsearch" placeholder="Search formats or extensions (e.g. webp, .mkv, subtitle)" aria-label="Search formats">
+        <select id="fcat" aria-label="Category"></select></div>
+        <p class="muted small" style="margin:10px 0 0">Support levels are computed, not declared. <b>Recognized</b>: detected by content. <b>Readable</b>: can be a source. <b>Writable</b>: can be a target. <b>Verified</b>: every route passed the self-test on this machine.</p>
+      </div>
+      <div id="ftable"></div>
+      <div class="panel hidden" id="fdetail"></div>
+    </section>
+
+    <section id="v-history" class="hidden">
+      <div class="panel"><div class="row" style="justify-content:space-between"><span class="muted">Most recent conversions</span><button class="btn small" id="hclear">Clear history</button></div><div id="htable"></div></div>
+    </section>
+
+    <section id="v-system" class="hidden">
+      <div class="panel"><h3>Conversion engines</h3><div id="engines"></div></div>
+      <div class="panel"><h3>Route verification</h3>
+        <p class="muted" id="verifytext"></p>
+        <div class="row"><button class="btn primary" id="selftest">Run self-test now</button><span id="stprog" class="muted small"></span></div>
+        <div class="bar hidden" id="stbar"><i></i></div>
+      </div>
+      <div class="panel"><h3>Settings</h3>
+        <div class="opts">
+          <label>Output folder<input type="text" id="s-out"></label>
+          <label>Parallel conversions<input type="number" id="s-par" min="1" max="8"></label>
+          <label class="check"><input type="checkbox" id="s-unv"> Offer routes that have not been verified yet</label>
+          <label class="check"><input type="checkbox" id="s-auto"> Verify routes automatically on first start</label>
+        </div>
+        <button class="btn primary" id="s-save">Save settings</button> <span id="s-msg" class="muted small"></span>
+      </div>
+    </section>
+  </main>
+</div>
+<script>
+"use strict";
+const TOKEN = "__SY_TOKEN__";
+const $ = (s, r=document) => r.querySelector(s);
+const LOSS = {lossless:"Lossless", structural:"Structure may change", lossy:"Lossy"};
+function h(tag, attrs, ...kids){
+  const e = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==="class") e.className=v; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+    else if (v===true) e.setAttribute(k,""); else if (v!==false && v!=null) e.setAttribute(k,v);
+  }
+  for (const c of kids.flat()) if (c!=null && c!==false) e.append(c.nodeType? c : document.createTextNode(String(c)));
+  return e;
+}
+const size = n => { const u=["B","KB","MB","GB","TB"]; let i=0; while(n>=1024&&i<4){n/=1024;i++} return (i? n.toFixed(1):n)+" "+u[i]; };
+async function api(path, opt={}){
+  const r = await fetch("/api/"+path, {method:opt.method||"GET", headers:{"X-Switchyard-Token":TOKEN, ...(opt.body?{"Content-Type":"application/json"}:{})},
+    body: opt.raw ?? (opt.body? JSON.stringify(opt.body): undefined)});
+  const j = await r.json().catch(()=>({error:"Unreadable response"}));
+  if(!r.ok) throw new Error(j.error||("HTTP "+r.status));
+  return j;
+}
+const S = { files:[], groups:{}, formats:null, status:null, results:{}, running:false };
+let uid = 0;
+
+/* ---------- navigation ---------- */
+const titles = {convert:"Convert", formats:"Format Explorer", history:"Conversion History", system:"System & Settings"};
+function show(view){
+  document.querySelectorAll("nav button").forEach(b=>b.toggleAttribute("aria-current", b.dataset.view===view) || b.removeAttribute("aria-current"));
+  document.querySelectorAll("nav button").forEach(b=>{ if(b.dataset.view===view) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  for (const v of Object.keys(titles)) $("#v-"+v).classList.toggle("hidden", v!==view);
+  $("#title").textContent = titles[view];
+  if(view==="formats") loadFormats(); if(view==="history") loadHistory(); if(view==="system") renderSystem();
+}
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>show(b.dataset.view)));
+
+/* ---------- status pill ---------- */
+async function refreshStatus(){
+  try{
+    const s = S.status = await api("status");
+    const st = s.selftest, pill=$("#statuspill"), dot=$("i",pill), txt=$("span",pill);
+    if(st.running){ dot.className="dot warn"; txt.textContent=`Verifying routes ${st.done}/${st.total}…`; }
+    else if(s.failed_routes){ dot.className="dot bad"; txt.textContent=`${s.verified_routes} routes verified · ${s.failed_routes} failed`; }
+    else if(s.verified_routes){ dot.className="dot ok"; txt.textContent=`${s.verified_routes} of ${s.routes} routes verified`; }
+    else { dot.className="dot warn"; txt.textContent=`${s.routes} routes available · not verified yet`; }
+    if(!$("#v-system").classList.contains("hidden")) renderSystem(true);
+  }catch(e){ $("#statuspill span").textContent="Server not reachable"; }
+}
+setInterval(refreshStatus, 1500);
+
+/* ---------- adding files ---------- */
+const drop = $("#drop"), picker=$("#picker");
+drop.addEventListener("click",()=>picker.click());
+drop.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();picker.click();} });
+["dragenter","dragover"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over");}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over");}));
+drop.addEventListener("drop",e=>addFiles([...e.dataTransfer.files]));
+picker.addEventListener("change",()=>{ addFiles([...picker.files]); picker.value=""; });
+$("#pathadd").addEventListener("click",addPath);
+$("#pathin").addEventListener("keydown",e=>{ if(e.key==="Enter") addPath(); });
+
+async function addFiles(list){
+  for(const f of list){
+    const item = {id:++uid, name:f.name, size:f.size, state:"uploading"}; S.files.push(item); render();
+    try{
+      const r = await fetch("/api/upload?name="+encodeURIComponent(f.name), {method:"POST", headers:{"X-Switchyard-Token":TOKEN}, body:f});
+      const j = await r.json(); if(!r.ok) throw new Error(j.error);
+      Object.assign(item, {file_id:j.file_id, info:j, format:j.format, state:"ready"});
+    }catch(e){ Object.assign(item,{state:"error", error:e.message}); }
+    await afterAdd(item);
+  }
+}
+async function addPath(){
+  const p = $("#pathin").value.trim(); if(!p) return;
+  const item = {id:++uid, name:p.split(/[\\/]/).pop(), size:0, state:"uploading", path:p}; S.files.push(item); render();
+  try{ const j = await api("inspect",{method:"POST",body:{path:p}}); Object.assign(item,{info:j,name:j.name,size:j.size,format:j.format,state:"ready"}); $("#pathin").value=""; }
+  catch(e){ Object.assign(item,{state:"error",error:e.message}); }
+  await afterAdd(item);
+}
+async function afterAdd(item){ if(item.state==="ready" && item.format) await loadTargets(item.format); render(); }
+function ref(item){ return item.file_id? {file_id:item.file_id} : {path:item.path}; }
+
+async function confirmFormat(item, fmt){
+  item.format = fmt; item.state="ready";
+  try{ item.info = await api("inspect",{method:"POST",body:{...ref(item), format:fmt}}); item.info.confident=true; }catch(e){ item.error=e.message; }
+  await loadTargets(fmt); render();
+}
+function groupFor(fmt){ return S.groups[fmt] || (S.groups[fmt]={targets:null, selected:null, options:{}, pre:null, loading:false}); }
+async function loadTargets(fmt){
+  const g = groupFor(fmt); const rep = S.files.find(f=>f.format===fmt && f.state==="ready"); if(!rep) return;
+  g.loading=true; render();
+  try{ const t = await api("targets",{method:"POST",body:{...ref(rep), format:fmt}}); g.targets=t.targets; g.unavailable=t.unavailable; g.error=null;
+       if(g.selected && !t.targets.find(x=>x.id===g.selected)) g.selected=null; }
+  catch(e){ g.error=e.message; }
+  g.loading=false;
+}
+async function selectTarget(fmt, id){
+  const g=groupFor(fmt); g.selected=id; g.options={}; g.pre=null; render(); await refreshPre(fmt);
+}
+async function refreshPre(fmt){
+  const g=groupFor(fmt); const rep=S.files.find(f=>f.format===fmt && f.state==="ready"); if(!rep||!g.selected) return;
+  try{ g.pre = await api("preflight",{method:"POST",body:{...ref(rep), format:fmt, target:g.selected, options:g.options}}); g.preError=null; }
+  catch(e){ g.preError=e.message; }
+  render();
+}
+
+/* ---------- rendering the Convert view ---------- */
+function render(){
+  const box = $("#groups"); box.replaceChildren();
+  const byFmt = {}; const loose=[];
+  for(const f of S.files){ if(f.state==="ready" && f.format && (f.info.confident)) (byFmt[f.format] ||= []).push(f); else loose.push(f); }
+  if(loose.length){
+    const p = h("div",{class:"panel group"}, h("h3",{},"Needs attention"));
+    const list = h("div",{class:"files",style:"margin-top:10px"});
+    for(const f of loose) list.append(fileRow(f,true));
+    p.append(list); box.append(p);
+  }
+  for(const [fmt, files] of Object.entries(byFmt)) box.append(groupPanel(fmt, files));
+  const total = Object.values(byFmt).flat().length;
+  if(total){
+    const ready = Object.entries(byFmt).filter(([k])=>groupFor(k).selected && groupFor(k).pre && !groupFor(k).pre.unavailable);
+    const n = ready.reduce((a,[k,v])=>a+v.length,0);
+    const single = n===1;
+    const bar = h("div",{class:"panel group"},
+      single? h("div",{class:"row"}, h("label",{class:"muted small",for:"outname"},"Output file name (optional)"), h("input",{type:"text",id:"outname",placeholder:"same name, new extension"})) : null,
+      h("details",{}, h("summary",{},"Output folder"), h("div",{class:"row"}, h("input",{type:"text",id:"outdir",value:S.outdir ?? (S.status?.output_dir||""),
+         oninput:e=>S.outdir=e.target.value}))),
+      h("div",{class:"row",style:"margin-top:10px"},
+        h("button",{class:"btn primary",disabled:!n||S.running,onclick:()=>startAll(byFmt)}, S.running? "Converting…" : `Convert ${n||""} file${n===1?"":"s"}`),
+        h("button",{class:"btn",onclick:()=>{S.files=[];S.groups={};S.results={};render();renderResults();}},"Clear all")));
+    box.append(bar);
+  }
+  renderResults();
+}
+function fileRow(f, withActions){
+  const row = h("div",{class:"file"});
+  const left = h("div",{}, h("div",{class:"name",title:f.name},f.name));
+  if(f.state==="uploading") left.append(h("div",{class:"note"}, h("span",{class:"spin"})," Reading…"));
+  if(f.state==="error") left.append(h("div",{class:"note",style:"color:var(--bad)"},f.error));
+  if(f.info){
+    const i=f.info;
+    if(i.format && i.confident) left.append(h("div",{class:"note"}, `Detected by ${i.method} (${Math.round(i.confidence*100)}%)`, i.extension_matches===false? " · extension does not match":""));
+    for(const w of i.warnings||[]) left.append(h("div",{class:"note",style:"color:var(--warn)"},"⚠ "+w));
+    if(!i.confident){
+      left.append(h("div",{class:"note"}, i.format? `Not certain — best guess ${i.format_name} (${Math.round(i.confidence*100)}%). Please confirm:` : "The format could not be identified. Choose it if you know it:"));
+      const sel = h("select",{"aria-label":"Choose format for "+f.name, onchange:e=>e.target.value&&confirmFormat(f,e.target.value)}, h("option",{value:""},"Choose format…"));
+      const cands=(i.candidates||[]).map(c=>c.id);
+      if(cands.length){ const og=h("optgroup",{label:"Likely"}); for(const c of i.candidates) og.append(h("option",{value:c.id},c.name)); sel.append(og); }
+      if(S.formats){ const og=h("optgroup",{label:"All formats"}); for(const x of S.formats.formats.filter(x=>!cands.includes(x.id)&&x.support.readable)) og.append(h("option",{value:x.id},x.name)); sel.append(og); }
+      left.append(sel);
+    }
+  }
+  row.append(left, h("span",{class:"muted small"}, f.size? size(f.size):""),
+    h("button",{class:"btn small","aria-label":"Remove "+f.name,onclick:()=>{S.files=S.files.filter(x=>x!==f);render();}},"Remove"));
+  return row;
+}
+function groupPanel(fmt, files){
+  const g=groupFor(fmt); const meta = S.formats?.formats.find(x=>x.id===fmt);
+  const name = files[0].info.format_name || fmt;
+  const p = h("div",{class:"panel group"});
+  p.append(h("div",{class:"group-head"}, h("span",{class:"fmt"},name), h("span",{class:"muted"},`${files.length} file${files.length>1?"s":""}`),
+    meta?.note? h("span",{class:"muted small"},meta.note):null));
+  const list=h("div",{class:"files"}); for(const f of files) list.append(fileRow(f)); p.append(list);
+  if(g.loading) p.append(h("div",{class:"muted"},h("span",{class:"spin"})," Finding valid output formats…"));
+  if(g.error) p.append(h("div",{class:"alert bad"},g.error));
+  if(g.targets){
+    if(!g.targets.length) p.append(h("div",{class:"alert info"},"No conversions are available for this format on this machine. See System → engines."));
+    p.append(h("div",{class:"muted small",style:"margin-bottom:6px"},"Convert to — only formats that can really be produced are shown:"));
+    const t=h("div",{class:"targets",role:"group","aria-label":"Output formats"}); let last="";
+    for(const x of g.targets){
+      if(x.category!==last){ last=x.category; t.append(h("div",{class:"cat-label"}, S.formats?.categories.find(c=>c.id===x.category)?.name || x.category)); }
+      t.append(h("button",{class:"chip","aria-pressed":String(g.selected===x.id),title:`${LOSS[x.loss]} · ${x.engines.join(" + ")}${x.verified===true?" · verified":x.verified===null?" · not verified yet":""}`,
+        onclick:()=>selectTarget(fmt,x.id)}, h("i",{class:"sw "+x.loss}), x.name, x.indirect? h("span",{class:"tag"},"via "+x.via.map(v=>v.toUpperCase()).join("→")):null, x.verified===true? h("span",{class:"tag"},"✓"):null));
+    }
+    p.append(t);
+    if(g.unavailable?.length){
+      const d=h("details",{},h("summary",{},`Not available for this file (${g.unavailable.length})`));
+      for(const u of g.unavailable) d.append(h("div",{class:"note"},h("b",{},u.name+": "),u.reason));
+      p.append(d);
+    }
+  }
+  if(g.selected){ if(g.preError) p.append(h("div",{class:"alert bad"},g.preError)); else if(g.pre) p.append(routePanel(fmt,g)); }
+  return p;
+}
+function routePanel(fmt,g){
+  const pre=g.pre; const box=h("div",{style:"margin-top:14px;border-top:1px solid var(--line-2);padding-top:6px"});
+  const route=h("div",{class:"route"}); const steps=pre.route;
+  route.append(h("span",{class:"node"},steps[0].src.toUpperCase()));
+  for(const s of steps){ route.append(h("span",{class:"wire"},h("span",{},s.engine)), h("span",{class:"node"+(s===steps[steps.length-1]?" end":"")},s.dst.toUpperCase())); }
+  box.append(route, h("div",{class:"row"}, h("span",{class:"badge "+pre.loss},LOSS[pre.loss]),
+    pre.verified===true? h("span",{class:"muted small"},"✓ verified on this machine") : pre.verified===null? h("span",{class:"muted small"},"not verified yet on this machine"):null));
+  const rep = S.files.filter(f=>f.format===fmt).length>1; 
+  for(const w of pre.warnings) box.append(h("div",{class:"alert warn"},h("span",{},"⚠"),h("span",{},w)));
+  if(rep) box.append(h("div",{class:"note"},"Warnings are predicted from the first file; each file is analysed again when converted."));
+  for(const n of pre.notes) box.append(h("div",{class:"note"},"• "+n));
+  if(pre.options.length){
+    const o=h("div",{class:"opts"});
+    for(const opt of pre.options){
+      const cur = g.options[opt.id] ?? opt.default; let ctl;
+      if(opt.type==="bool") { o.append(h("label",{class:"check"},h("input",{type:"checkbox",checked:!!cur,onchange:e=>{g.options[opt.id]=e.target.checked;refreshPre(fmt);}}),opt.label)); continue; }
+      if(opt.type==="choice") ctl=h("select",{onchange:e=>{g.options[opt.id]=e.target.value;refreshPre(fmt);}}, opt.choices.map(c=>h("option",{value:c[0],selected:String(c[0])===String(cur)},c[1])));
+      else if(opt.min!=null && opt.max!=null && opt.max-opt.min<=100){ const val=h("span",{},cur); ctl=h("div",{},h("input",{type:"range",min:opt.min,max:opt.max,value:cur,oninput:e=>val.textContent=e.target.value,onchange:e=>{g.options[opt.id]=+e.target.value;refreshPre(fmt);}}),val); }
+      else ctl=h("input",{type:"number",min:opt.min,max:opt.max,value:cur,onchange:e=>{g.options[opt.id]=+e.target.value;refreshPre(fmt);}});
+      o.append(h("label",{},opt.label,ctl,opt.help?h("span",{class:"small"},opt.help):null));
+    }
+    box.append(o);
+  }
+  return box;
+}
+
+/* ---------- converting ---------- */
+async function startAll(byFmt){
+  S.running=true; S.results={}; render();
+  const jobs=[];
+  for(const [fmt,files] of Object.entries(byFmt)){
+    const g=groupFor(fmt); if(!g.selected) continue;
+    for(const f of files){
+      const res = S.results[f.id] = {file:f, state:"queued", progress:0, msg:"Queued", target:g.selected};
+      try{
+        const body={...ref(f), format:fmt, target:g.selected, options:g.options, output_dir:S.outdir||undefined, name:(files.length===1&&Object.keys(byFmt).length===1? $("#outname")?.value : "")||undefined};
+        const j = await api("convert",{method:"POST",body}); res.job=j.id; jobs.push(res);
+      }catch(e){ Object.assign(res,{state:"failed",error:e.message}); }
+    }
+  }
+  renderResults();
+  while(jobs.some(r=>!["done","failed","cancelled"].includes(r.state))){
+    await new Promise(r=>setTimeout(r,350));
+    for(const r of jobs){ if(["done","failed","cancelled"].includes(r.state)) continue;
+      try{ const j=await api("jobs/"+r.job); Object.assign(r,{state:j.status,progress:j.progress,msg:j.message,result:j.result,error:j.error}); }catch(e){ Object.assign(r,{state:"failed",error:e.message}); } }
+    renderResults();
+  }
+  S.running=false; render(); refreshStatus();
+}
+function renderResults(){
+  const box=$("#results"); box.replaceChildren();
+  const items=Object.values(S.results); if(!items.length) return;
+  const p=h("div",{class:"panel group"},h("h3",{},"Results"));
+  for(const r of items){
+    const card=h("div",{class:"result"+(r.state==="failed"?" fail":"")});
+    card.append(h("div",{class:"row",style:"justify-content:space-between"},h("b",{},r.file.name), h("span",{class:"muted small"}, r.state==="done"?"Done":r.state==="failed"?"Failed":r.state==="cancelled"?"Cancelled":r.msg||"Queued")));
+    if(["queued","running"].includes(r.state)){
+      card.append(h("div",{class:"bar",role:"progressbar","aria-valuenow":Math.round(r.progress*100),"aria-valuemin":0,"aria-valuemax":100},h("i",{style:`width:${Math.round(r.progress*100)}%`})),
+        h("button",{class:"btn small",style:"margin-top:8px",onclick:()=>api(`jobs/${r.job}/cancel`,{method:"POST"})},"Cancel"));
+    }
+    if(r.state==="failed") card.append(h("div",{class:"alert bad"},r.error||"Conversion failed."));
+    if(r.state==="done"&&r.result){
+      const x=r.result;
+      card.append(h("dl",{class:"kv"}, h("dt",{},"Before"),h("dd",{},`${x.source.format_name} · ${size(x.source.size)}`), h("dt",{},"After"),h("dd",{},`${x.target.format_name} · ${size(x.target.size)}`),
+        h("dt",{},"Route"),h("dd",{},x.route.map(s=>`${s.src.toUpperCase()}→${s.dst.toUpperCase()} (${s.engine}${s.mode?`, ${s.mode}`:""})`).join(", ")),
+        h("dt",{},"Time"),h("dd",{},x.seconds+" s"), h("dt",{},"Saved to"),h("dd",{},x.output_path)));
+      card.append(h("span",{class:"badge "+x.loss},LOSS[x.loss]));
+      for(const w of x.warnings) card.append(h("div",{class:"alert warn"},h("span",{},"⚠"),h("span",{},w)));
+      if(x.lost.length) card.append(h("div",{class:"alert info"},"Not preserved: "+x.lost.join(", ")));
+      const det=h("details",{},h("summary",{},"Verification ("+x.verification.length+" checks passed)")); for(const v of x.verification) det.append(h("div",{class:"note"},"✓ "+v.message)); card.append(det);
+      card.append(h("a",{class:"btn small",href:`/api/jobs/${r.job}/download?t=${encodeURIComponent(TOKEN)}`,style:"margin-top:8px;display:inline-block;text-decoration:none"},"Download"));
+    }
+    p.append(card);
+  }
+  box.append(p);
+}
+
+/* ---------- Format Explorer ---------- */
+async function loadFormats(){
+  if(!S.formats || true){ S.formats = await api("formats"); }
+  const sel=$("#fcat"); if(!sel.options.length){ sel.append(h("option",{value:""},"All categories")); for(const c of S.formats.categories) sel.append(h("option",{value:c.id},c.name)); sel.onchange=drawFormats; $("#fsearch").oninput=drawFormats; }
+  drawFormats();
+}
+function drawFormats(){
+  const q=$("#fsearch").value.trim().toLowerCase().replace(/^\./,""), cat=$("#fcat").value; const out=$("#ftable"); out.replaceChildren();
+  for(const c of S.formats.categories){
+    if(cat && c.id!==cat) continue;
+    const rows=S.formats.formats.filter(f=>f.categories.includes(c.id) && (!q || f.id.includes(q) || f.name.toLowerCase().includes(q) || f.extensions.includes(q) || (f.note||"").toLowerCase().includes(q) || c.name.toLowerCase().includes(q)));
+    if(!rows.length) continue;
+    const t=h("table",{},h("thead",{},h("tr",{},h("th",{},"Format"),h("th",{},"Kind"),h("th",{},"Extensions"),h("th",{},"Est. difficulty"),h("th",{},"Support"))));
+    const tb=h("tbody"); 
+    for(const f of rows){
+      const s=f.support; const fl=h("div",{class:"flags"}); for(const [k,l] of [["recognized","Recognized"],["readable","Readable"],["writable","Writable"],["verified","Verified"]]) fl.append(h("span",{class:"flag"+(s[k]?" on":"")},l));
+      tb.append(h("tr",{class:"clickable",tabindex:0,onclick:()=>formatDetail(f.id),onkeydown:e=>{if(e.key==="Enter")formatDetail(f.id)}},
+        h("td",{},h("b",{},f.name), f.provenance==="added"?h("span",{class:"tag",style:"margin-left:6px"},"added"):null), h("td",{class:"muted"},f.kind), h("td",{},f.extensions.map(e=>"."+e).join(" ")||"—"),
+        h("td",{class:"muted"},f.tier.replace("_"," ")), h("td",{},fl)));
+    }
+    t.append(tb); out.append(h("div",{class:"panel"},h("h3",{style:"margin-bottom:8px"},c.name),t));
+  }
+  if(!out.children.length) out.append(h("div",{class:"panel muted"},"No formats match."));
+}
+async function formatDetail(id){
+  const d=await api("formats/"+id); const box=$("#fdetail"); box.classList.remove("hidden"); box.replaceChildren(
+    h("h3",{},d.name), h("p",{class:"muted"},d.note||"No special notes."),
+    h("dl",{class:"kv"}, h("dt",{},"Kind"),h("dd",{},d.kind), h("dt",{},"MIME"),h("dd",{},d.mime||"—"), h("dt",{},"Categories"),h("dd",{},d.categories.join(", ")),
+      h("dt",{},"Parent"),h("dd",{},d.parent||"—"), h("dt",{},"Can convert to"),h("dd",{},d.convert_to.join(", ")||"nothing on this machine"), h("dt",{},"Can be made from"),h("dd",{},d.convert_from.join(", ")||"nothing on this machine"),
+      h("dt",{},"Listed as"),h("dd",{},d.labels.join(", ")||"added by Switchyard")));
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+
+/* ---------- History / System ---------- */
+async function loadHistory(){
+  const j=await api("history"); const box=$("#htable"); box.replaceChildren();
+  if(!j.items.length){ box.append(h("p",{class:"muted"},"Nothing converted yet.")); return; }
+  const t=h("table",{},h("thead",{},h("tr",{},["When","File","Route","Result","Output"].map(x=>h("th",{},x))))); const tb=h("tbody");
+  for(const r of j.items){ tb.append(h("tr",{},h("td",{class:"muted"},new Date(r.ts*1000).toLocaleString()),h("td",{},r.src_name),h("td",{},r.route||""),
+    h("td",{},r.status==="done"?`${size(r.size_in)} → ${size(r.size_out)}`:r.status+(r.error?`: ${r.error}`:"")),h("td",{class:"muted small",style:"word-break:break-all"},r.out_path||""))); }
+  t.append(tb); box.append(t);
+}
+$("#hclear").addEventListener("click",async()=>{ await api("history",{method:"DELETE"}); loadHistory(); });
+function renderSystem(light){
+  const s=S.status; if(!s) return;
+  const box=$("#engines"); box.replaceChildren();
+  const t=h("table",{},h("thead",{},h("tr",{},["Engine","Status","Version","Licence / notes"].map(x=>h("th",{},x))))); const tb=h("tbody");
+  for(const e of s.engines) tb.append(h("tr",{},h("td",{},h("b",{},e.display_name)),h("td",{},h("span",{class:"badge "+(e.available?"lossless":"lossy")},e.available?"Available":"Missing")),h("td",{},e.version||"—"),h("td",{class:"muted small"},[e.license,e.detail].filter(Boolean).join(" · "))));
+  t.append(tb); box.append(t);
+  const st=s.selftest;
+  $("#verifytext").textContent=`${s.routes} conversion routes are available on this machine; ${s.verified_routes} passed the self-test${s.failed_routes?`, ${s.failed_routes} failed`:""}. A route is only called verified after it has converted a real test file and the output was checked.`;
+  $("#selftest").disabled=st.running; $("#stbar").classList.toggle("hidden",!st.running); $("#stbar i").style.width=(st.total?Math.round(100*st.done/st.total):0)+"%";
+  $("#stprog").textContent=st.running?`${st.done}/${st.total} ${st.message}`:(st.message||"");
+  if(!light){ $("#s-out").value=s.settings.output_dir; $("#s-par").value=s.settings.max_parallel_jobs; $("#s-unv").checked=s.settings.show_unverified_routes; $("#s-auto").checked=s.settings.auto_selftest; }
+}
+$("#selftest").addEventListener("click",async()=>{ await api("selftest",{method:"POST"}); refreshStatus(); });
+$("#s-save").addEventListener("click",async()=>{
+  try{ await api("settings",{method:"PUT",body:{output_dir:$("#s-out").value,max_parallel_jobs:+$("#s-par").value,show_unverified_routes:$("#s-unv").checked,auto_selftest:$("#s-auto").checked}});
+       $("#s-msg").textContent="Saved."; S.outdir=undefined; refreshStatus(); }catch(e){ $("#s-msg").textContent=e.message; }
+});
+(async function init(){ await refreshStatus(); try{ S.formats=await api("formats"); }catch(e){} render(); })();
+</script>
+</body>
+</html>

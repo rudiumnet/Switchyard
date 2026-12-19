@@ -1,0 +1,3063 @@
+{
+ "schema": 1,
+ "generated_from": "data/filetypes.txt",
+ "categories": [
+  {
+   "id": "images",
+   "name": "Images",
+   "source_label": "Images"
+  },
+  {
+   "id": "videos",
+   "name": "Videos",
+   "source_label": "Videos"
+  },
+  {
+   "id": "audio",
+   "name": "Audio",
+   "source_label": "Audio"
+  },
+  {
+   "id": "documents",
+   "name": "Documents",
+   "source_label": "Documents"
+  },
+  {
+   "id": "spreadsheets",
+   "name": "Spreadsheets",
+   "source_label": "SpreadSheets"
+  },
+  {
+   "id": "presentations",
+   "name": "Presentations",
+   "source_label": "Presentations"
+  },
+  {
+   "id": "archives",
+   "name": "Archives",
+   "source_label": "Archives"
+  },
+  {
+   "id": "subtitles",
+   "name": "Subtitles",
+   "source_label": "Subtitles"
+  },
+  {
+   "id": "ebooks",
+   "name": "E-books",
+   "source_label": "E-books"
+  },
+  {
+   "id": "vector",
+   "name": "Vector graphics",
+   "source_label": "Vector graphics"
+  },
+  {
+   "id": "fonts",
+   "name": "Fonts",
+   "source_label": "Fonts"
+  }
+ ],
+ "formats": [
+  {
+   "id": "7z",
+   "name": "7Z",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "7z"
+   ],
+   "mime": "application/x-7z-compressed",
+   "tier": "easy",
+   "note": "Needs py7zr or 7-Zip (not in v0.1).",
+   "parent": null,
+   "labels": [
+    "7Z"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ace",
+   "name": "ACE",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ace"
+   ],
+   "mime": "application/x-ace-compressed",
+   "tier": "near_impossible",
+   "note": "Proprietary; extract-only at best.",
+   "parent": null,
+   "labels": [
+    "ACE"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "arj",
+   "name": "ARJ",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "arj"
+   ],
+   "mime": "application/x-arj",
+   "tier": "difficult",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "ARJ"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "bz2",
+   "name": "BZ2",
+   "categories": [
+    "archives"
+   ],
+   "kind": "compressor",
+   "extensions": [
+    "bz2"
+   ],
+   "mime": "application/x-bzip2",
+   "tier": "easy",
+   "note": "Single-stream compressor.",
+   "parent": null,
+   "labels": [
+    "BZ2"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "cab",
+   "name": "CAB",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "cab"
+   ],
+   "mime": "application/vnd.ms-cab-compressed",
+   "tier": "difficult",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "CAB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "gz",
+   "name": "GZ",
+   "categories": [
+    "archives"
+   ],
+   "kind": "compressor",
+   "extensions": [
+    "gz"
+   ],
+   "mime": "application/gzip",
+   "tier": "easy",
+   "note": "Single-stream compressor, not an archive. Usually wraps TAR.",
+   "parent": null,
+   "labels": [
+    "GZ"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "iso",
+   "name": "ISO",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "iso"
+   ],
+   "mime": "application/x-iso9660-image",
+   "tier": "difficult",
+   "note": "Disc image / file system, not just an archive.",
+   "parent": null,
+   "labels": [
+    "ISO"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "rar",
+   "name": "RAR",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "rar"
+   ],
+   "mime": "application/vnd.rar",
+   "tier": "difficult",
+   "note": "Proprietary: creation is not possible with open tools. Extract-only at best.",
+   "parent": null,
+   "labels": [
+    "RAR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "tar",
+   "name": "TAR",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "tar"
+   ],
+   "mime": "application/x-tar",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "TAR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "tarbz2",
+   "labels": [],
+   "provenance": "added",
+   "name": "TAR.BZ2",
+   "categories": [
+    "archives"
+   ],
+   "kind": "composite",
+   "extensions": [
+    "tar.bz2",
+    "tbz2",
+    "tbz"
+   ],
+   "mime": "application/x-bzip2",
+   "tier": "easy",
+   "note": "TAR stream compressed with bzip2. Added.",
+   "parent": "tar"
+  },
+  {
+   "id": "targz",
+   "labels": [],
+   "provenance": "added",
+   "name": "TAR.GZ",
+   "categories": [
+    "archives"
+   ],
+   "kind": "composite",
+   "extensions": [
+    "tar.gz",
+    "tgz"
+   ],
+   "mime": "application/gzip",
+   "tier": "easy",
+   "note": "TAR stream compressed with gzip. Added: 'GZ' alone is a single-stream compressor.",
+   "parent": "tar"
+  },
+  {
+   "id": "tarxz",
+   "labels": [],
+   "provenance": "added",
+   "name": "TAR.XZ",
+   "categories": [
+    "archives"
+   ],
+   "kind": "composite",
+   "extensions": [
+    "tar.xz",
+    "txz"
+   ],
+   "mime": "application/x-xz",
+   "tier": "easy",
+   "note": "TAR stream compressed with xz. Added.",
+   "parent": "tar"
+  },
+  {
+   "id": "wim",
+   "name": "WIM",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "wim"
+   ],
+   "mime": "application/x-ms-wim",
+   "tier": "difficult",
+   "note": "Windows imaging format.",
+   "parent": null,
+   "labels": [
+    "WIM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xz",
+   "name": "XZ",
+   "categories": [
+    "archives"
+   ],
+   "kind": "compressor",
+   "extensions": [
+    "xz"
+   ],
+   "mime": "application/x-xz",
+   "tier": "easy",
+   "note": "Single-stream compressor.",
+   "parent": null,
+   "labels": [
+    "XZ"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "zip",
+   "name": "ZIP",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "zip"
+   ],
+   "mime": "application/zip",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "ZIP"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "zipx",
+   "name": "ZIPX",
+   "categories": [
+    "archives"
+   ],
+   "kind": "container",
+   "extensions": [
+    "zipx"
+   ],
+   "mime": "application/zip",
+   "tier": "difficult",
+   "note": "WinZip extension of ZIP with extra compression methods.",
+   "parent": null,
+   "labels": [
+    "ZIPX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "zstd",
+   "name": "Zstandard",
+   "categories": [
+    "archives"
+   ],
+   "kind": "compressor",
+   "extensions": [
+    "zst",
+    "zstd"
+   ],
+   "mime": "application/zstd",
+   "tier": "easy",
+   "note": "Single-stream compressor.",
+   "parent": null,
+   "labels": [
+    "Zstandard"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "aac",
+   "name": "AAC",
+   "categories": [
+    "audio"
+   ],
+   "kind": "codec",
+   "extensions": [
+    "aac",
+    "adts"
+   ],
+   "mime": "audio/aac",
+   "tier": "easy",
+   "note": "Raw ADTS stream. AAC inside MP4 is .m4a.",
+   "parent": null,
+   "labels": [
+    "AAC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ac3",
+   "name": "AC3",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "ac3"
+   ],
+   "mime": "audio/ac3",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "AC3"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "aiff",
+   "name": "AIFF",
+   "categories": [
+    "audio"
+   ],
+   "kind": "container",
+   "extensions": [
+    "aiff",
+    "aif",
+    "aifc"
+   ],
+   "mime": "audio/aiff",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "AIFF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "alac",
+   "name": "ALAC",
+   "categories": [
+    "audio"
+   ],
+   "kind": "codec",
+   "extensions": [
+    "m4a"
+   ],
+   "mime": "audio/mp4",
+   "tier": "difficult",
+   "note": "Apple Lossless inside MP4/CAF. '.m4a' may equally hold AAC.",
+   "parent": null,
+   "labels": [
+    "ALAC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "amr",
+   "name": "AMR",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "amr",
+    "awb"
+   ],
+   "mime": "audio/amr",
+   "tier": "difficult",
+   "note": "NB and WB variants; encoder needs opencore (licence).",
+   "parent": null,
+   "labels": [
+    "AMR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ape",
+   "name": "APE",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "ape"
+   ],
+   "mime": "audio/x-ape",
+   "tier": "difficult",
+   "note": "Monkey's Audio; FFmpeg can decode but not encode.",
+   "parent": null,
+   "labels": [
+    "APE"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "au",
+   "name": "AU",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "au",
+    "snd"
+   ],
+   "mime": "audio/basic",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "AU"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "caf",
+   "name": "CAF",
+   "categories": [
+    "audio"
+   ],
+   "kind": "container",
+   "extensions": [
+    "caf"
+   ],
+   "mime": "audio/x-caf",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "CAF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dsd",
+   "name": "DSD",
+   "categories": [
+    "audio"
+   ],
+   "kind": "family",
+   "extensions": [
+    "dsf",
+    "dff"
+   ],
+   "mime": "audio/x-dsf",
+   "tier": "difficult",
+   "note": "DSF and DFF containers; writing is limited.",
+   "parent": null,
+   "labels": [
+    "DSD"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dts",
+   "name": "DTS",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "dts",
+    "dtshd"
+   ],
+   "mime": "audio/vnd.dts",
+   "tier": "difficult",
+   "note": "Encoder is experimental in FFmpeg.",
+   "parent": null,
+   "labels": [
+    "DTS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "flac",
+   "name": "FLAC",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "flac"
+   ],
+   "mime": "audio/flac",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "FLAC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "midi",
+   "name": "MIDI",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "mid",
+    "midi",
+    "kar"
+   ],
+   "mime": "audio/midi",
+   "tier": "difficult",
+   "note": "Note events, not audio. MIDI to audio needs a synthesiser + soundfont; audio to MIDI is transcription (near impossible).",
+   "parent": null,
+   "labels": [
+    "MIDI"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mp3",
+   "name": "MP3",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "mp3"
+   ],
+   "mime": "audio/mpeg",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "MP3"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mpc",
+   "name": "MPC",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "mpc",
+    "mp+",
+    "mpp"
+   ],
+   "mime": "audio/x-musepack",
+   "tier": "difficult",
+   "note": "Musepack; no FFmpeg encoder.",
+   "parent": null,
+   "labels": [
+    "MPC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ogg",
+   "name": "OGG",
+   "categories": [
+    "audio"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ogg",
+    "oga"
+   ],
+   "mime": "audio/ogg",
+   "tier": "easy",
+   "note": "Container: Vorbis, Opus, FLAC or Theora inside.",
+   "parent": null,
+   "labels": [
+    "OGG"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "opus",
+   "name": "OPUS",
+   "categories": [
+    "audio"
+   ],
+   "kind": "codec",
+   "extensions": [
+    "opus"
+   ],
+   "mime": "audio/opus",
+   "tier": "easy",
+   "note": "Ogg Opus.",
+   "parent": null,
+   "labels": [
+    "OPUS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "wav",
+   "name": "WAV",
+   "categories": [
+    "audio"
+   ],
+   "kind": "container",
+   "extensions": [
+    "wav",
+    "wave"
+   ],
+   "mime": "audio/wav",
+   "tier": "easy",
+   "note": "RIFF container, usually PCM.",
+   "parent": null,
+   "labels": [
+    "WAV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "wma",
+   "name": "WMA",
+   "categories": [
+    "audio"
+   ],
+   "kind": "container",
+   "extensions": [
+    "wma"
+   ],
+   "mime": "audio/x-ms-wma",
+   "tier": "easy",
+   "note": "ASF container; Standard, Pro, Lossless variants.",
+   "parent": null,
+   "labels": [
+    "WMA"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "wv",
+   "name": "WV",
+   "categories": [
+    "audio"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "wv"
+   ],
+   "mime": "audio/x-wavpack",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "WV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "chm",
+   "name": "CHM",
+   "categories": [
+    "documents",
+    "ebooks"
+   ],
+   "kind": "container",
+   "extensions": [
+    "chm"
+   ],
+   "mime": "application/vnd.ms-htmlhelp",
+   "tier": "difficult",
+   "note": "Compiled HTML Help; read-only in open tooling. Listed under Documents and E-books.",
+   "parent": null,
+   "labels": [
+    "CHM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "djvu",
+   "name": "DjVu",
+   "categories": [
+    "documents"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "djvu",
+    "djv"
+   ],
+   "mime": "image/vnd.djvu",
+   "tier": "difficult",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "DjVu"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "doc",
+   "name": "DOC",
+   "categories": [
+    "documents"
+   ],
+   "kind": "container",
+   "extensions": [
+    "doc"
+   ],
+   "mime": "application/msword",
+   "tier": "easy",
+   "note": "OLE2 binary Word.",
+   "parent": null,
+   "labels": [
+    "DOC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "docm",
+   "name": "DOCM",
+   "categories": [
+    "documents"
+   ],
+   "kind": "container",
+   "extensions": [
+    "docm"
+   ],
+   "mime": "application/vnd.ms-word.document.macroEnabled.12",
+   "tier": "easy",
+   "note": "DOCX with macros. Macros are never executed.",
+   "parent": null,
+   "labels": [
+    "DOCM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "docx",
+   "name": "DOCX",
+   "categories": [
+    "documents"
+   ],
+   "kind": "container",
+   "extensions": [
+    "docx"
+   ],
+   "mime": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+   "tier": "easy",
+   "note": "OOXML (ZIP).",
+   "parent": null,
+   "labels": [
+    "DOCX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "html",
+   "name": "HTML",
+   "categories": [
+    "documents",
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "html",
+    "htm",
+    "xhtml"
+   ],
+   "mime": "text/html",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "HTML"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "markdown",
+   "name": "Markdown",
+   "categories": [
+    "documents"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "md",
+    "markdown",
+    "mdown"
+   ],
+   "mime": "text/markdown",
+   "tier": "easy",
+   "note": "Many dialects (CommonMark, GFM, Pandoc).",
+   "parent": null,
+   "labels": [
+    "Markdown"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "odt",
+   "name": "ODT",
+   "categories": [
+    "documents"
+   ],
+   "kind": "container",
+   "extensions": [
+    "odt"
+   ],
+   "mime": "application/vnd.oasis.opendocument.text",
+   "tier": "easy",
+   "note": "ODF (ZIP).",
+   "parent": null,
+   "labels": [
+    "ODT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pdf",
+   "name": "PDF",
+   "categories": [
+    "documents",
+    "presentations",
+    "vector"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "pdf"
+   ],
+   "mime": "application/pdf",
+   "tier": "easy",
+   "note": "Listed under Documents, Presentations and Vector graphics.",
+   "parent": null,
+   "labels": [
+    "PDF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pdfa",
+   "name": "PDF/A",
+   "categories": [
+    "documents"
+   ],
+   "kind": "profile",
+   "extensions": [
+    "pdf"
+   ],
+   "mime": "application/pdf",
+   "tier": "difficult",
+   "note": "Archival profile of PDF; same extension. Needs a validator to claim conformance.",
+   "parent": "pdf",
+   "labels": [
+    "PDF/A"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pdfx",
+   "name": "PDF/X",
+   "categories": [
+    "documents"
+   ],
+   "kind": "profile",
+   "extensions": [
+    "pdf"
+   ],
+   "mime": "application/pdf",
+   "tier": "difficult",
+   "note": "Print-exchange profile of PDF; same extension. Open-source validation is limited.",
+   "parent": "pdf",
+   "labels": [
+    "PDF/X"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "rtf",
+   "name": "RTF",
+   "categories": [
+    "documents"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "rtf"
+   ],
+   "mime": "application/rtf",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "RTF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "tex",
+   "name": "TeX",
+   "categories": [
+    "documents"
+   ],
+   "kind": "source",
+   "extensions": [
+    "tex",
+    "latex"
+   ],
+   "mime": "application/x-tex",
+   "tier": "difficult",
+   "note": "Source; producing output needs a TeX distribution.",
+   "parent": null,
+   "labels": [
+    "TeX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "txt",
+   "name": "TXT",
+   "categories": [
+    "documents",
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "txt",
+    "text"
+   ],
+   "mime": "text/plain",
+   "tier": "easy",
+   "note": "Encoding is not recorded in the file.",
+   "parent": null,
+   "labels": [
+    "TXT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xps",
+   "name": "XPS",
+   "categories": [
+    "documents"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "xps",
+    "oxps"
+   ],
+   "mime": "application/vnd.ms-xpsdocument",
+   "tier": "difficult",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "XPS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "azw3",
+   "name": "AZW3",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "azw3",
+    "azw"
+   ],
+   "mime": "application/vnd.amazon.ebook",
+   "tier": "difficult",
+   "note": "KF8; often DRM-protected (never circumvented).",
+   "parent": null,
+   "labels": [
+    "AZW3"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "epub",
+   "name": "EPUB",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "container",
+   "extensions": [
+    "epub"
+   ],
+   "mime": "application/epub+zip",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "EPUB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "fb2",
+   "name": "FB2",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "fb2"
+   ],
+   "mime": "application/x-fictionbook+xml",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "FB2"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "kfx",
+   "name": "KFX",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "kfx"
+   ],
+   "mime": "application/x-kfx-ebook",
+   "tier": "difficult",
+   "note": "Kindle; DRM-prone. Needs third-party Calibre plugin.",
+   "parent": null,
+   "labels": [
+    "KFX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "lit",
+   "name": "LIT",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "lit"
+   ],
+   "mime": "application/x-ms-reader",
+   "tier": "difficult",
+   "note": "Microsoft Reader (legacy).",
+   "parent": null,
+   "labels": [
+    "LIT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "lrf",
+   "name": "LRF",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "lrf"
+   ],
+   "mime": "application/x-sony-bbeb",
+   "tier": "difficult",
+   "note": "Sony BBeB (legacy).",
+   "parent": null,
+   "labels": [
+    "LRF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mobi",
+   "name": "MOBI",
+   "categories": [
+    "ebooks"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "mobi",
+    "prc"
+   ],
+   "mime": "application/x-mobipocket-ebook",
+   "tier": "difficult",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "MOBI"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "bdf",
+   "name": "BDF",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "bdf"
+   ],
+   "mime": "application/x-font-bdf",
+   "tier": "difficult",
+   "note": "Bitmap font; bitmap to outline is not a conversion.",
+   "parent": null,
+   "labels": [
+    "BDF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "eot",
+   "name": "EOT",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "eot"
+   ],
+   "mime": "application/vnd.ms-fontobject",
+   "tier": "difficult",
+   "note": "Legacy IE; MTX compression.",
+   "parent": null,
+   "labels": [
+    "EOT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "otc",
+   "name": "OTC",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "container",
+   "extensions": [
+    "otc"
+   ],
+   "mime": "font/collection",
+   "tier": "difficult",
+   "note": "Collection of several OTF fonts.",
+   "parent": null,
+   "labels": [
+    "OTC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "otf",
+   "name": "OTF",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "otf"
+   ],
+   "mime": "font/otf",
+   "tier": "easy",
+   "note": "sfnt wrapper, usually CFF outlines.",
+   "parent": null,
+   "labels": [
+    "OTF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pfa",
+   "name": "PFA",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "pfa"
+   ],
+   "mime": "application/x-font-type1",
+   "tier": "difficult",
+   "note": "PostScript Type 1 (ASCII).",
+   "parent": null,
+   "labels": [
+    "PFA"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pfb",
+   "name": "PFB",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "pfb"
+   ],
+   "mime": "application/x-font-type1",
+   "tier": "difficult",
+   "note": "PostScript Type 1 (binary).",
+   "parent": null,
+   "labels": [
+    "PFB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ttc",
+   "name": "TTC",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ttc"
+   ],
+   "mime": "font/collection",
+   "tier": "difficult",
+   "note": "Collection of several TTF fonts.",
+   "parent": null,
+   "labels": [
+    "TTC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ttf",
+   "name": "TTF",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "ttf"
+   ],
+   "mime": "font/ttf",
+   "tier": "easy",
+   "note": "sfnt wrapper with TrueType (glyf) outlines.",
+   "parent": null,
+   "labels": [
+    "TTF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "woff",
+   "name": "WOFF",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "container",
+   "extensions": [
+    "woff"
+   ],
+   "mime": "font/woff",
+   "tier": "easy",
+   "note": "Compressed wrapper around TTF/OTF; lossless.",
+   "parent": null,
+   "labels": [
+    "WOFF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "woff2",
+   "name": "WOFF2",
+   "categories": [
+    "fonts"
+   ],
+   "kind": "container",
+   "extensions": [
+    "woff2"
+   ],
+   "mime": "font/woff2",
+   "tier": "easy",
+   "note": "Brotli-compressed wrapper around TTF/OTF; lossless.",
+   "parent": null,
+   "labels": [
+    "WOFF2"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "avif",
+   "name": "AVIF",
+   "categories": [
+    "images"
+   ],
+   "kind": "container",
+   "extensions": [
+    "avif"
+   ],
+   "mime": "image/avif",
+   "tier": "easy",
+   "note": "HEIF-family container with AV1 image data.",
+   "parent": null,
+   "labels": [
+    "AVIF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "bmp",
+   "name": "BMP",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "bmp",
+    "dib"
+   ],
+   "mime": "image/bmp",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "BMP"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dds",
+   "name": "DDS",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "dds"
+   ],
+   "mime": "image/vnd.ms-dds",
+   "tier": "easy",
+   "note": "GPU texture container; many pixel formats.",
+   "parent": null,
+   "labels": [
+    "DDS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "exr",
+   "name": "EXR",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "exr"
+   ],
+   "mime": "image/x-exr",
+   "tier": "easy",
+   "note": "OpenEXR, floating-point HDR.",
+   "parent": null,
+   "labels": [
+    "EXR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "gif",
+   "name": "GIF",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "gif"
+   ],
+   "mime": "image/gif",
+   "tier": "easy",
+   "note": "Animated GIF is common; 256-colour palette limit.",
+   "parent": null,
+   "labels": [
+    "GIF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "hdr",
+   "name": "HDR",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "hdr",
+    "pic"
+   ],
+   "mime": "image/vnd.radiance",
+   "tier": "easy",
+   "note": "Radiance RGBE. '.hdr' is also used by unrelated formats (e.g. ENVI headers).",
+   "parent": null,
+   "labels": [
+    "HDR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "heic",
+   "name": "HEIC",
+   "categories": [
+    "images"
+   ],
+   "kind": "container",
+   "extensions": [
+    "heic",
+    "heics"
+   ],
+   "mime": "image/heic",
+   "tier": "difficult",
+   "note": "HEIF container with HEVC data; patent-encumbered encoder.",
+   "parent": null,
+   "labels": [
+    "HEIC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "heif",
+   "name": "HEIF",
+   "categories": [
+    "images"
+   ],
+   "kind": "container",
+   "extensions": [
+    "heif",
+    "hif"
+   ],
+   "mime": "image/heif",
+   "tier": "difficult",
+   "note": "Generic HEIF container; HEIC and AVIF are brands of it.",
+   "parent": null,
+   "labels": [
+    "HEIF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ico",
+   "name": "ICO",
+   "categories": [
+    "images"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ico"
+   ],
+   "mime": "image/vnd.microsoft.icon",
+   "tier": "easy",
+   "note": "Holds several sizes; max 256x256 per entry.",
+   "parent": null,
+   "labels": [
+    "ICO"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "jpeg2000",
+   "name": "JPEG 2000",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "jp2",
+    "j2k",
+    "jpf",
+    "jpx",
+    "j2c"
+   ],
+   "mime": "image/jp2",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "JPEG 2000"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "jpegxl",
+   "name": "JPEG XL",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "jxl"
+   ],
+   "mime": "image/jxl",
+   "tier": "easy",
+   "note": "Needs libjxl; not in every build.",
+   "parent": null,
+   "labels": [
+    "JPEG XL"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "jpg",
+   "name": "JPG",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "jpg",
+    "jpeg",
+    "jpe",
+    "jfif"
+   ],
+   "mime": "image/jpeg",
+   "tier": "easy",
+   "note": "'JPG' and 'JPEG' in filetypes.txt are the same format.",
+   "parent": null,
+   "labels": [
+    "JPG",
+    "JPEG"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "kra",
+   "name": "KRA",
+   "categories": [
+    "images"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "kra"
+   ],
+   "mime": "application/x-krita",
+   "tier": "difficult",
+   "note": "Krita project (ZIP with XML and layer PNGs).",
+   "parent": null,
+   "labels": [
+    "KRA"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "png",
+   "name": "PNG",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "png"
+   ],
+   "mime": "image/png",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "PNG"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pnm",
+   "name": "PNM",
+   "categories": [
+    "images"
+   ],
+   "kind": "family",
+   "extensions": [
+    "pnm",
+    "pbm",
+    "pgm",
+    "ppm",
+    "pam"
+   ],
+   "mime": "image/x-portable-anymap",
+   "tier": "easy",
+   "note": "Family: PBM, PGM, PPM, PAM.",
+   "parent": null,
+   "labels": [
+    "PNM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "psb",
+   "name": "PSB",
+   "categories": [
+    "images"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "psb"
+   ],
+   "mime": "image/vnd.adobe.photoshop",
+   "tier": "difficult",
+   "note": "Large-document variant of PSD.",
+   "parent": null,
+   "labels": [
+    "PSB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "psd",
+   "name": "PSD",
+   "categories": [
+    "images"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "psd"
+   ],
+   "mime": "image/vnd.adobe.photoshop",
+   "tier": "difficult",
+   "note": "Layered. Flattening is easy; layer-preserving write is hard.",
+   "parent": null,
+   "labels": [
+    "PSD"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "qoi",
+   "name": "QOI",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "qoi"
+   ],
+   "mime": "image/qoi",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "QOI"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "raw",
+   "name": "RAW",
+   "categories": [
+    "images"
+   ],
+   "kind": "family",
+   "extensions": [
+    "cr2",
+    "cr3",
+    "nef",
+    "arw",
+    "dng",
+    "raf",
+    "orf",
+    "rw2",
+    "pef",
+    "srw"
+   ],
+   "mime": "image/x-raw",
+   "tier": "difficult",
+   "note": "Not one format: camera-specific raw files. Read-only in practice (demosaicing).",
+   "parent": null,
+   "labels": [
+    "RAW"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "tga",
+   "name": "TGA",
+   "categories": [
+    "images"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "tga",
+    "icb",
+    "vda",
+    "vst"
+   ],
+   "mime": "image/x-tga",
+   "tier": "easy",
+   "note": "No reliable magic bytes at the start; footer signature on TGA 2.0.",
+   "parent": null,
+   "labels": [
+    "TGA"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "tiff",
+   "name": "TIFF",
+   "categories": [
+    "images"
+   ],
+   "kind": "container",
+   "extensions": [
+    "tif",
+    "tiff"
+   ],
+   "mime": "image/tiff",
+   "tier": "easy",
+   "note": "Many compression variants; multi-page.",
+   "parent": null,
+   "labels": [
+    "TIFF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "webp",
+   "name": "WebP",
+   "categories": [
+    "images"
+   ],
+   "kind": "container",
+   "extensions": [
+    "webp"
+   ],
+   "mime": "image/webp",
+   "tier": "easy",
+   "note": "RIFF container; lossy, lossless and animated variants.",
+   "parent": null,
+   "labels": [
+    "WebP"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xcf",
+   "name": "XCF",
+   "categories": [
+    "images"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "xcf"
+   ],
+   "mime": "image/x-xcf",
+   "tier": "difficult",
+   "note": "GIMP project; layers.",
+   "parent": null,
+   "labels": [
+    "XCF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "beamer",
+   "name": "Beamer",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "source",
+   "extensions": [],
+   "mime": "",
+   "tier": "difficult",
+   "note": "A LaTeX class, not a file format. Source is .tex; the output is PDF.",
+   "parent": "tex",
+   "labels": [
+    "Beamer"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "keynote",
+   "name": "Keynote",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "key"
+   ],
+   "mime": "application/vnd.apple.keynote",
+   "tier": "difficult",
+   "note": "Apple; read-only at best. '.key' also used for crypto keys.",
+   "parent": null,
+   "labels": [
+    "Keynote"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "odp",
+   "name": "ODP",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "container",
+   "extensions": [
+    "odp"
+   ],
+   "mime": "application/vnd.oasis.opendocument.presentation",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "ODP"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ppsx",
+   "name": "PPSX",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ppsx"
+   ],
+   "mime": "application/vnd.openxmlformats-officedocument.presentationml.slideshow",
+   "tier": "easy",
+   "note": "PPTX opened as a slide show.",
+   "parent": null,
+   "labels": [
+    "PPSX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ppt",
+   "name": "PPT",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ppt"
+   ],
+   "mime": "application/vnd.ms-powerpoint",
+   "tier": "easy",
+   "note": "OLE2 binary PowerPoint.",
+   "parent": null,
+   "labels": [
+    "PPT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pptm",
+   "name": "PPTM",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "container",
+   "extensions": [
+    "pptm"
+   ],
+   "mime": "application/vnd.ms-powerpoint.presentation.macroEnabled.12",
+   "tier": "easy",
+   "note": "PPTX with macros. Macros are never executed.",
+   "parent": null,
+   "labels": [
+    "PPTM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "pptx",
+   "name": "PPTX",
+   "categories": [
+    "presentations"
+   ],
+   "kind": "container",
+   "extensions": [
+    "pptx"
+   ],
+   "mime": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "PPTX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "csv",
+   "name": "CSV",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "csv"
+   ],
+   "mime": "text/csv",
+   "tier": "easy",
+   "note": "Delimiter, quoting and encoding are not fixed.",
+   "parent": null,
+   "labels": [
+    "CSV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "gnumeric",
+   "name": "Gnumeric",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "gnumeric"
+   ],
+   "mime": "application/x-gnumeric",
+   "tier": "easy",
+   "note": "Gzip-compressed XML.",
+   "parent": null,
+   "labels": [
+    "Gnumeric"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "lotus123",
+   "name": "Lotus 1-2-3",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "family",
+   "extensions": [
+    "wk1",
+    "wks",
+    "wk3",
+    "wk4",
+    "123"
+   ],
+   "mime": "application/vnd.lotus-1-2-3",
+   "tier": "difficult",
+   "note": "Several generations: WKS, WK1, WK3, WK4, 123.",
+   "parent": null,
+   "labels": [
+    "Lotus 1-2-3"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "numbers",
+   "name": "Numbers",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "numbers"
+   ],
+   "mime": "application/vnd.apple.numbers",
+   "tier": "difficult",
+   "note": "Apple; read-only at best.",
+   "parent": null,
+   "labels": [
+    "Numbers"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ods",
+   "name": "ODS",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ods"
+   ],
+   "mime": "application/vnd.oasis.opendocument.spreadsheet",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "ODS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "tsv",
+   "name": "TSV",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "tsv",
+    "tab"
+   ],
+   "mime": "text/tab-separated-values",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "TSV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xls",
+   "name": "XLS",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "container",
+   "extensions": [
+    "xls"
+   ],
+   "mime": "application/vnd.ms-excel",
+   "tier": "easy",
+   "note": "OLE2 binary Excel.",
+   "parent": null,
+   "labels": [
+    "XLS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xlsb",
+   "name": "XLSB",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "container",
+   "extensions": [
+    "xlsb"
+   ],
+   "mime": "application/vnd.ms-excel.sheet.binary.macroEnabled.12",
+   "tier": "difficult",
+   "note": "Binary workbook; write support is limited.",
+   "parent": null,
+   "labels": [
+    "XLSB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xlsm",
+   "name": "XLSM",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "container",
+   "extensions": [
+    "xlsm"
+   ],
+   "mime": "application/vnd.ms-excel.sheet.macroEnabled.12",
+   "tier": "easy",
+   "note": "XLSX with macros. Macros are never executed.",
+   "parent": null,
+   "labels": [
+    "XLSM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "xlsx",
+   "name": "XLSX",
+   "categories": [
+    "spreadsheets"
+   ],
+   "kind": "container",
+   "extensions": [
+    "xlsx"
+   ],
+   "mime": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "XLSX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ass",
+   "name": "ASS",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "ass"
+   ],
+   "mime": "text/x-ssa",
+   "tier": "easy",
+   "note": "Advanced SubStation Alpha; rich styling.",
+   "parent": null,
+   "labels": [
+    "ASS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "idxsub",
+   "name": "IDX/SUB",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "family",
+   "extensions": [
+    "idx",
+    "sub"
+   ],
+   "mime": "",
+   "tier": "difficult",
+   "note": "VobSub bitmap pair (.idx + .sub). '.sub' is also MicroDVD/SubViewer text.",
+   "parent": null,
+   "labels": [
+    "IDX/SUB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "lrc",
+   "name": "LRC",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "lrc"
+   ],
+   "mime": "text/x-lrc",
+   "tier": "easy",
+   "note": "Lyrics with line or word timing.",
+   "parent": null,
+   "labels": [
+    "LRC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "scc",
+   "name": "SCC",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "scc"
+   ],
+   "mime": "text/x-scc",
+   "tier": "easy",
+   "note": "CEA-608 captions.",
+   "parent": null,
+   "labels": [
+    "SCC"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "srt",
+   "name": "SRT",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "srt"
+   ],
+   "mime": "application/x-subrip",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "SRT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ssa",
+   "name": "SSA",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "ssa"
+   ],
+   "mime": "text/x-ssa",
+   "tier": "easy",
+   "note": "SubStation Alpha (predecessor of ASS).",
+   "parent": null,
+   "labels": [
+    "SSA"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "stl",
+   "name": "STL",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "family",
+   "extensions": [
+    "stl"
+   ],
+   "mime": "",
+   "tier": "difficult",
+   "note": "EBU STL, Spruce STL and DVD Maestro STL. '.stl' is also the 3D STereoLithography format.",
+   "parent": null,
+   "labels": [
+    "STL"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "sup",
+   "name": "SUP",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "sup"
+   ],
+   "mime": "application/x-pgs",
+   "tier": "difficult",
+   "note": "PGS bitmap subtitles; text needs OCR.",
+   "parent": null,
+   "labels": [
+    "SUP"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ttml",
+   "name": "TTML",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "ttml",
+    "dfxp"
+   ],
+   "mime": "application/ttml+xml",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "TTML"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "vtt",
+   "name": "VTT",
+   "categories": [
+    "subtitles"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "vtt"
+   ],
+   "mime": "text/vtt",
+   "tier": "easy",
+   "note": "WebVTT.",
+   "parent": null,
+   "labels": [
+    "VTT"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ai",
+   "name": "AI",
+   "categories": [
+    "vector"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "ai"
+   ],
+   "mime": "application/illustrator",
+   "tier": "difficult",
+   "note": "PDF-compatible in recent versions, PostScript in old ones.",
+   "parent": null,
+   "labels": [
+    "AI"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "cdr",
+   "name": "CDR",
+   "categories": [
+    "vector"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "cdr"
+   ],
+   "mime": "application/vnd.corel-draw",
+   "tier": "difficult",
+   "note": "Proprietary; read-only at best.",
+   "parent": null,
+   "labels": [
+    "CDR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "cmx",
+   "name": "CMX",
+   "categories": [
+    "vector"
+   ],
+   "kind": "app_project",
+   "extensions": [
+    "cmx"
+   ],
+   "mime": "application/x-cmx",
+   "tier": "difficult",
+   "note": "Corel Presentation Exchange.",
+   "parent": null,
+   "labels": [
+    "CMX"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dxf",
+   "name": "DXF",
+   "categories": [
+    "vector"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "dxf"
+   ],
+   "mime": "image/vnd.dxf",
+   "tier": "easy",
+   "note": "CAD interchange; overlaps with the future CAD category.",
+   "parent": null,
+   "labels": [
+    "DXF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "emf",
+   "name": "EMF",
+   "categories": [
+    "vector"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "emf"
+   ],
+   "mime": "image/emf",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "EMF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "eps",
+   "name": "EPS",
+   "categories": [
+    "vector"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "eps",
+    "epsf"
+   ],
+   "mime": "application/postscript",
+   "tier": "easy",
+   "note": "PostScript; rendering needs Ghostscript (AGPL).",
+   "parent": null,
+   "labels": [
+    "EPS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "svg",
+   "name": "SVG",
+   "categories": [
+    "vector"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "svg",
+    "svgz"
+   ],
+   "mime": "image/svg+xml",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "SVG"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "wmf",
+   "name": "WMF",
+   "categories": [
+    "vector"
+   ],
+   "kind": "spec",
+   "extensions": [
+    "wmf"
+   ],
+   "mime": "image/wmf",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "WMF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "3gp",
+   "name": "3GP",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "3gp",
+    "3g2"
+   ],
+   "mime": "video/3gpp",
+   "tier": "easy",
+   "note": "ISO BMFF brand.",
+   "parent": null,
+   "labels": [
+    "3GP"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "av1",
+   "name": "AV1",
+   "categories": [
+    "videos"
+   ],
+   "kind": "codec",
+   "extensions": [
+    "ivf",
+    "obu",
+    "av1"
+   ],
+   "mime": "video/av1",
+   "tier": "easy",
+   "note": "Codec; lives inside MP4, MKV, WebM or raw OBU/IVF.",
+   "parent": null,
+   "labels": [
+    "AV1"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "avi",
+   "name": "AVI",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "avi"
+   ],
+   "mime": "video/x-msvideo",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "AVI"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dnxhd",
+   "name": "DNxHD",
+   "categories": [
+    "videos"
+   ],
+   "kind": "codec",
+   "extensions": [],
+   "mime": "",
+   "tier": "difficult",
+   "note": "Codec normally stored in .mxf or .mov. No extension of its own.",
+   "parent": null,
+   "labels": [
+    "DNxHD"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dnxhr",
+   "name": "DNxHR",
+   "categories": [
+    "videos"
+   ],
+   "kind": "codec",
+   "extensions": [],
+   "mime": "",
+   "tier": "difficult",
+   "note": "Codec normally stored in .mxf or .mov. No extension of its own.",
+   "parent": null,
+   "labels": [
+    "DNxHR"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "dv",
+   "name": "DV",
+   "categories": [
+    "videos"
+   ],
+   "kind": "codec",
+   "extensions": [
+    "dv",
+    "dif"
+   ],
+   "mime": "video/x-dv",
+   "tier": "easy",
+   "note": "DV codec; also a raw stream file.",
+   "parent": null,
+   "labels": [
+    "DV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "flv",
+   "name": "FLV",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "flv"
+   ],
+   "mime": "video/x-flv",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "FLV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "h265",
+   "name": "H.265",
+   "categories": [
+    "videos"
+   ],
+   "kind": "codec",
+   "extensions": [
+    "h265",
+    "265",
+    "hevc"
+   ],
+   "mime": "video/hevc",
+   "tier": "easy",
+   "note": "HEVC codec; lives inside MP4, MKV, TS. Patent-encumbered.",
+   "parent": null,
+   "labels": [
+    "H.265"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mkv",
+   "name": "MKV",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "mkv",
+    "mk3d"
+   ],
+   "mime": "video/x-matroska",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "MKV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mov",
+   "name": "MOV",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "mov",
+    "qt"
+   ],
+   "mime": "video/quicktime",
+   "tier": "easy",
+   "note": "",
+   "parent": null,
+   "labels": [
+    "MOV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mp4",
+   "name": "MP4",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "mp4",
+    "m4v"
+   ],
+   "mime": "video/mp4",
+   "tier": "easy",
+   "note": "ISO BMFF. Audio-only MP4 files use .m4a.",
+   "parent": null,
+   "labels": [
+    "MP4"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mpeg",
+   "name": "MPEG",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "mpg",
+    "mpeg",
+    "mpe",
+    "m1v",
+    "m2v"
+   ],
+   "mime": "video/mpeg",
+   "tier": "easy",
+   "note": "MPEG-1/2 program streams and elementary streams.",
+   "parent": null,
+   "labels": [
+    "MPEG"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "mxf",
+   "name": "MXF",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "mxf"
+   ],
+   "mime": "application/mxf",
+   "tier": "difficult",
+   "note": "Broadcast container with strict operational patterns.",
+   "parent": null,
+   "labels": [
+    "MXF"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ogv",
+   "name": "OGV",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ogv"
+   ],
+   "mime": "video/ogg",
+   "tier": "easy",
+   "note": "Ogg container, normally Theora video.",
+   "parent": null,
+   "labels": [
+    "OGV"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "prores",
+   "name": "ProRes",
+   "categories": [
+    "videos"
+   ],
+   "kind": "codec",
+   "extensions": [],
+   "mime": "",
+   "tier": "difficult",
+   "note": "Codec normally stored in .mov (or .mxf). No extension of its own.",
+   "parent": null,
+   "labels": [
+    "ProRes"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "rm",
+   "name": "RM",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "rm"
+   ],
+   "mime": "application/vnd.rn-realmedia",
+   "tier": "difficult",
+   "note": "RealMedia; effectively decode-only.",
+   "parent": null,
+   "labels": [
+    "RM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "rmvb",
+   "name": "RMVB",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "rmvb"
+   ],
+   "mime": "application/vnd.rn-realmedia-vbr",
+   "tier": "difficult",
+   "note": "RealMedia variable bitrate; decode-only.",
+   "parent": null,
+   "labels": [
+    "RMVB"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "ts",
+   "name": "TS",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "ts",
+    "mts",
+    "m2ts"
+   ],
+   "mime": "video/mp2t",
+   "tier": "easy",
+   "note": "MPEG transport stream. '.ts' also means TypeScript / Qt translation files.",
+   "parent": null,
+   "labels": [
+    "TS"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "webm",
+   "name": "WebM",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "webm"
+   ],
+   "mime": "video/webm",
+   "tier": "easy",
+   "note": "Matroska subset (VP8/VP9/AV1 + Vorbis/Opus).",
+   "parent": null,
+   "labels": [
+    "WebM"
+   ],
+   "provenance": "filetypes.txt"
+  },
+  {
+   "id": "wmv",
+   "name": "WMV",
+   "categories": [
+    "videos"
+   ],
+   "kind": "container",
+   "extensions": [
+    "wmv",
+    "asf"
+   ],
+   "mime": "video/x-ms-wmv",
+   "tier": "easy",
+   "note": "ASF container.",
+   "parent": null,
+   "labels": [
+    "WMV"
+   ],
+   "provenance": "filetypes.txt"
+  }
+ ],
+ "label_index": {
+  "JPG": "jpg",
+  "JPEG": "jpg",
+  "PNG": "png",
+  "BMP": "bmp",
+  "GIF": "gif",
+  "WebP": "webp",
+  "TIFF": "tiff",
+  "TGA": "tga",
+  "ICO": "ico",
+  "PNM": "pnm",
+  "QOI": "qoi",
+  "AVIF": "avif",
+  "HEIC": "heic",
+  "HEIF": "heif",
+  "JPEG 2000": "jpeg2000",
+  "JPEG XL": "jpegxl",
+  "RAW": "raw",
+  "DDS": "dds",
+  "EXR": "exr",
+  "HDR": "hdr",
+  "PSD": "psd",
+  "PSB": "psb",
+  "XCF": "xcf",
+  "KRA": "kra",
+  "MP4": "mp4",
+  "MKV": "mkv",
+  "AVI": "avi",
+  "MOV": "mov",
+  "WebM": "webm",
+  "MPEG": "mpeg",
+  "TS": "ts",
+  "OGV": "ogv",
+  "WMV": "wmv",
+  "FLV": "flv",
+  "3GP": "3gp",
+  "RM": "rm",
+  "RMVB": "rmvb",
+  "MXF": "mxf",
+  "DV": "dv",
+  "ProRes": "prores",
+  "DNxHD": "dnxhd",
+  "DNxHR": "dnxhr",
+  "AV1": "av1",
+  "H.265": "h265",
+  "MP3": "mp3",
+  "WAV": "wav",
+  "FLAC": "flac",
+  "AAC": "aac",
+  "OGG": "ogg",
+  "OPUS": "opus",
+  "AIFF": "aiff",
+  "AU": "au",
+  "WMA": "wma",
+  "ALAC": "alac",
+  "APE": "ape",
+  "WV": "wv",
+  "MPC": "mpc",
+  "AMR": "amr",
+  "DSD": "dsd",
+  "CAF": "caf",
+  "AC3": "ac3",
+  "DTS": "dts",
+  "MIDI": "midi",
+  "TXT": "txt",
+  "Markdown": "markdown",
+  "HTML": "html",
+  "RTF": "rtf",
+  "DOCX": "docx",
+  "ODT": "odt",
+  "PDF": "pdf",
+  "PDF/A": "pdfa",
+  "PDF/X": "pdfx",
+  "DOC": "doc",
+  "DOCM": "docm",
+  "XPS": "xps",
+  "DjVu": "djvu",
+  "CHM": "chm",
+  "TeX": "tex",
+  "CSV": "csv",
+  "TSV": "tsv",
+  "XLSX": "xlsx",
+  "ODS": "ods",
+  "XLS": "xls",
+  "XLSM": "xlsm",
+  "XLSB": "xlsb",
+  "Numbers": "numbers",
+  "Gnumeric": "gnumeric",
+  "Lotus 1-2-3": "lotus123",
+  "PPTX": "pptx",
+  "ODP": "odp",
+  "PPT": "ppt",
+  "PPTM": "pptm",
+  "PPSX": "ppsx",
+  "Keynote": "keynote",
+  "Beamer": "beamer",
+  "ZIP": "zip",
+  "TAR": "tar",
+  "GZ": "gz",
+  "BZ2": "bz2",
+  "XZ": "xz",
+  "7Z": "7z",
+  "RAR": "rar",
+  "ZIPX": "zipx",
+  "CAB": "cab",
+  "ACE": "ace",
+  "ARJ": "arj",
+  "WIM": "wim",
+  "ISO": "iso",
+  "Zstandard": "zstd",
+  "SRT": "srt",
+  "ASS": "ass",
+  "SSA": "ssa",
+  "VTT": "vtt",
+  "LRC": "lrc",
+  "SUP": "sup",
+  "IDX/SUB": "idxsub",
+  "TTML": "ttml",
+  "SCC": "scc",
+  "STL": "stl",
+  "EPUB": "epub",
+  "FB2": "fb2",
+  "MOBI": "mobi",
+  "AZW3": "azw3",
+  "KFX": "kfx",
+  "LIT": "lit",
+  "LRF": "lrf",
+  "SVG": "svg",
+  "EPS": "eps",
+  "AI": "ai",
+  "CDR": "cdr",
+  "CMX": "cmx",
+  "WMF": "wmf",
+  "EMF": "emf",
+  "DXF": "dxf",
+  "TTF": "ttf",
+  "OTF": "otf",
+  "WOFF": "woff",
+  "WOFF2": "woff2",
+  "TTC": "ttc",
+  "OTC": "otc",
+  "EOT": "eot",
+  "PFB": "pfb",
+  "PFA": "pfa",
+  "BDF": "bdf"
+ },
+ "shared_extensions": {
+  "pdf": [
+   "pdf",
+   "pdfa",
+   "pdfx"
+  ]
+ }
+}

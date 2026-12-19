@@ -1,0 +1,6 @@
+# Required
+Pillow>=10.1          # images (AVIF needs Pillow >= 11.3 wheels; WebP/JPEG 2000 come with the wheels)
+# Optional (each one only enables its own routes)
+fonttools>=4.40       # fonts: TTF/OTF <-> WOFF
+brotli>=1.1           # fonts: enables WOFF2
+# External programs found on PATH (all optional, see docs/DEPENDENCIES.md): ffmpeg + ffprobe, LibreOffice, Pandoc
